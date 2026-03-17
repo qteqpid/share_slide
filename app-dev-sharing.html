@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App 开发分享</title>
+
+    <!-- JetBrains Mono — the only font used throughout -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================================
+           THEME: TERMINAL GREEN
+           GitHub dark (#0d1117) + terminal green (#39d353)
+           Aesthetic: IDE / hacker / developer-focused
+           =================================================== */
+        :root {
+            /* Core palette */
+            --bg-primary:    #0d1117;
+            --bg-secondary:  #161b22;
+            --bg-tertiary:   #21262d;
+            --green:         #39d353;
+            --green-dim:     #238636;
+            --green-bright:  #56e369;
+            --text-primary:  #e6edf3;
+            --text-secondary:#8b949e;
+            --text-dim:      #484f58;
+            --accent-blue:   #58a6ff;
+            --accent-orange: #ffa657;
+            --accent-red:    #ff7b72;
+            --accent-purple: #d2a8ff;
+            --border:        #30363d;
+
+            /* Font */
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+            /* -----------------------------------------------
+               VIEWPORT BASE — mandatory clamp() sizing
+               ----------------------------------------------- */
+            --title-size:   clamp(1.5rem, 5vw, 4rem);
+            --h2-size:      clamp(1.1rem, 3vw, 2.2rem);
+            --h3-size:      clamp(0.9rem, 2vw, 1.5rem);
+            --body-size:    clamp(0.7rem, 1.4vw, 1.05rem);
+            --small-size:   clamp(0.6rem, 0.9vw, 0.8rem);
+            --code-size:    clamp(0.65rem, 1.2vw, 0.95rem);
+
+            --slide-padding: clamp(1rem, 4vw, 3.5rem);
+            --content-gap:   clamp(0.5rem, 1.8vw, 1.75rem);
+            --element-gap:   clamp(0.3rem, 0.8vw, 0.75rem);
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* === RESET === */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===================================================
+           VIEWPORT BASE CSS — included in full
+           =================================================== */
+
+        /* 1. Lock html/body to viewport */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* 2. Each slide = exact viewport height */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* 3. Content container */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: 0 var(--slide-padding) var(--slide-padding);
+        }
+
+        /* 4. Responsive typography — all clamp() */
+        .card, .container, .content-box {
+            max-width: min(90vw, 1000px);
+            max-height: min(80vh, 700px);
+        }
+        .feature-list, .bullet-list {
+            gap: clamp(0.4rem, 1vh, 1rem);
+        }
+        .feature-list li, .bullet-list li {
+            font-size: var(--body-size);
+            line-height: 1.4;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+        img, .image-container {
+            max-width: 100%;
+            max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+
+        /* 5. Responsive breakpoints */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap:   clamp(0.4rem, 1.2vw, 1rem);
+                --h2-size:       clamp(1rem, 2.8vw, 1.75rem);
+            }
+        }
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2vw, 1.25rem);
+                --content-gap:   clamp(0.3rem, 0.8vw, 0.6rem);
+                --body-size:     clamp(0.65rem, 1.1vw, 0.85rem);
+                --code-size:     clamp(0.6rem, 1vw, 0.8rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative { display: none; }
+        }
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 1.5vw, 0.75rem);
+                --h2-size:       clamp(0.85rem, 2.5vw, 1.25rem);
+                --body-size:     clamp(0.6rem, 1vw, 0.8rem);
+            }
+        }
+        @media (max-width: 600px) {
+            :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+            .grid-2, .two-col { grid-template-columns: 1fr !important; }
+        }
+
+        /* 6. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* ===================================================
+           TERMINAL AESTHETIC
+           =================================================== */
+
+        /* Subtle scan lines on every slide */
+        .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 3px,
+                rgba(0, 0, 0, 0.04) 3px,
+                rgba(0, 0, 0, 0.04) 4px
+            );
+            pointer-events: none;
+            z-index: 200;
+        }
+
+        /* Dot grid background */
+        .slide {
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(circle, rgba(57, 211, 83, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* ===================================================
+           FILE HEADER BAR (top of every slide)
+           =================================================== */
+        .file-header {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.4rem, 0.8vw, 0.75rem);
+            padding: clamp(0.35rem, 0.8vw, 0.6rem) var(--slide-padding);
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        .file-dot {
+            width: clamp(8px, 1vw, 11px);
+            height: clamp(8px, 1vw, 11px);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .dot-red    { background: #ff5f57; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green  { background: #28c840; }
+        .file-name  { color: var(--text-primary); font-size: var(--small-size); }
+        .file-name .ext { color: var(--text-secondary); }
+        .slide-num  { margin-left: auto; color: var(--text-dim); font-size: var(--small-size); }
+
+        /* ===================================================
+           STATUS BAR (bottom of every slide)
+           =================================================== */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: clamp(0.2rem, 0.4vw, 0.35rem) var(--slide-padding);
+            background: var(--green-dim);
+            border-top: 1px solid rgba(57, 211, 83, 0.4);
+            font-size: clamp(0.55rem, 0.85vw, 0.72rem);
+            color: #0d1117;
+            flex-shrink: 0;
+            font-weight: 700;
+            z-index: 10;
+        }
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.5rem, 1.2vw, 1.25rem);
+        }
+        .status-bar .status-red {
+            background: #ff5f57;
+            padding: 1px 6px;
+            border-radius: 2px;
+            color: #fff;
+        }
+
+        /* ===================================================
+           ANIMATIONS
+           =================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.5s var(--ease-out-expo),
+                        transform 0.5s var(--ease-out-expo);
+        }
+        .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+
+        /* Staggered children */
+        .stagger > *:nth-child(1) { transition-delay: 0.05s; }
+        .stagger > *:nth-child(2) { transition-delay: 0.15s; }
+        .stagger > *:nth-child(3) { transition-delay: 0.25s; }
+        .stagger > *:nth-child(4) { transition-delay: 0.35s; }
+        .stagger > *:nth-child(5) { transition-delay: 0.45s; }
+        .stagger > *:nth-child(6) { transition-delay: 0.55s; }
+        .stagger > *:nth-child(7) { transition-delay: 0.65s; }
+
+        /* Blinking cursor */
+        @keyframes blink {
+            0%, 48%  { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .cursor {
+            display: inline-block;
+            width: 0.55em;
+            height: 1em;
+            background: var(--green);
+            vertical-align: text-bottom;
+            animation: blink 1.1s step-end infinite;
+            margin-left: 2px;
+        }
+
+        /* Green glow pulse on title */
+        @keyframes glow-pulse {
+            0%, 100% { text-shadow: 0 0 6px rgba(57, 211, 83, 0.35); }
+            50%       { text-shadow: 0 0 24px rgba(57, 211, 83, 0.75), 0 0 48px rgba(57, 211, 83, 0.25); }
+        }
+
+        /* ===================================================
+           SYNTAX COLORS
+           =================================================== */
+        .c-comment  { color: #6e7681; font-style: italic; }
+        .c-keyword  { color: #ff7b72; }
+        .c-string   { color: #a5d6ff; }
+        .c-number   { color: var(--accent-orange); }
+        .c-function { color: var(--accent-purple); }
+        .c-variable { color: var(--text-primary); }
+        .c-property { color: var(--accent-blue); }
+        .c-green    { color: var(--green); }
+
+        /* ===================================================
+           TYPOGRAPHY
+           =================================================== */
+        .title-giant {
+            font-size: var(--title-size);
+            font-weight: 700;
+            color: var(--green);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            animation: glow-pulse 3.5s ease-in-out infinite;
+        }
+        h2.sec-title {
+            font-size: var(--h2-size);
+            font-weight: 600;
+            color: var(--green);
+            line-height: 1.2;
+            margin-bottom: var(--content-gap);
+        }
+        .sec-label {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: clamp(0.2rem, 0.5vw, 0.4rem);
+        }
+
+        /* ===================================================
+           CODE BLOCKS
+           =================================================== */
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--green-dim);
+            border-radius: 6px;
+            padding: clamp(0.6rem, 1.5vw, 1.25rem) clamp(0.75rem, 1.5vw, 1.25rem);
+            font-size: var(--code-size);
+            line-height: 1.75;
+            overflow: hidden;
+        }
+        .code-line {
+            display: flex;
+            align-items: baseline;
+            min-height: 1.4em;
+        }
+        .ln {
+            display: inline-block;
+            width: clamp(1.4rem, 2.2vw, 2.2rem);
+            color: var(--text-dim);
+            text-align: right;
+            margin-right: clamp(0.75rem, 1.5vw, 1.25rem);
+            user-select: none;
+            flex-shrink: 0;
+            font-size: 0.85em;
+        }
+        .prompt { color: var(--green); margin-right: 0.5em; }
+
+        /* Diff style */
+        .diff-del {
+            background: rgba(255, 123, 114, 0.1);
+            color: var(--accent-red);
+            display: block;
+            padding: 1px 4px;
+            border-radius: 2px;
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+        .diff-add {
+            background: rgba(57, 211, 83, 0.12);
+            color: var(--green);
+            display: block;
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        /* ===================================================
+           TERMINAL LIST
+           =================================================== */
+        .t-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.35rem, 0.9vh, 0.75rem);
+        }
+        .t-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6em;
+            font-size: var(--body-size);
+            line-height: 1.55;
+            color: var(--text-primary);
+        }
+        .t-list li::before {
+            content: '▸';
+            color: var(--green);
+            flex-shrink: 0;
+            margin-top: 0.1em;
+        }
+
+        /* ===================================================
+           CALLOUT BOXES
+           =================================================== */
+        .callout {
+            background: rgba(57, 211, 83, 0.07);
+            border: 1px solid rgba(57, 211, 83, 0.25);
+            border-radius: 6px;
+            padding: clamp(0.5rem, 1.2vw, 0.9rem) clamp(0.75rem, 1.5vw, 1.1rem);
+            font-size: var(--body-size);
+        }
+        .callout.warn {
+            background: rgba(255, 166, 87, 0.07);
+            border-color: rgba(255, 166, 87, 0.3);
+        }
+        .callout.danger {
+            background: rgba(255, 123, 114, 0.07);
+            border-color: rgba(255, 123, 114, 0.3);
+        }
+
+        /* ===================================================
+           TAGS / BADGES
+           =================================================== */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.15em 0.55em;
+            background: rgba(57, 211, 83, 0.1);
+            border: 1px solid rgba(57, 211, 83, 0.35);
+            border-radius: 4px;
+            font-size: var(--small-size);
+            color: var(--green);
+            font-weight: 500;
+        }
+        .tag.blue {
+            background: rgba(88, 166, 255, 0.1);
+            border-color: rgba(88, 166, 255, 0.35);
+            color: var(--accent-blue);
+        }
+        .tag.orange {
+            background: rgba(255, 166, 87, 0.1);
+            border-color: rgba(255, 166, 87, 0.35);
+            color: var(--accent-orange);
+        }
+        .tag.red {
+            background: rgba(255, 123, 114, 0.1);
+            border-color: rgba(255, 123, 114, 0.35);
+            color: var(--accent-red);
+        }
+
+        /* ===================================================
+           TOOL CARDS
+           =================================================== */
+        .tool-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: clamp(0.6rem, 1.2vw, 1rem);
+            transition: border-color 0.2s ease;
+        }
+        .tool-card:hover { border-color: var(--green-dim); }
+        .tool-name {
+            font-size: clamp(0.78rem, 1.4vw, 1rem);
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 0.3em;
+        }
+        .tool-desc {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===================================================
+           TWO COLUMN
+           =================================================== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(0.75rem, 2.5vw, 2.5rem);
+            align-items: start;
+        }
+        .col-label {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            margin-bottom: var(--element-gap);
+        }
+
+        /* ===================================================
+           DIVIDER
+           =================================================== */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: clamp(0.4rem, 1vw, 0.9rem) 0;
+        }
+
+        /* ===================================================
+           PROGRESS BAR
+           =================================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            transition: width 0.4s var(--ease-out-expo);
+            z-index: 9999;
+        }
+
+        /* ===================================================
+           NAV DOTS
+           =================================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.75rem, 1.5vw, 1.25rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(4px, 0.6vw, 7px);
+            z-index: 500;
+        }
+        .nav-dot {
+            width: clamp(4px, 0.5vw, 5px);
+            height: clamp(4px, 0.5vw, 5px);
+            border-radius: 50%;
+            background: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-dot.active {
+            background: var(--green);
+            box-shadow: 0 0 5px var(--green);
+            transform: scale(1.8);
+        }
+
+        /* ===================================================
+           INLINE EDIT MODE
+           =================================================== */
+        .edit-hotzone {
+            position: fixed; top: 0; left: 0;
+            width: 80px; height: 80px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+        .edit-toggle {
+            position: fixed;
+            top: 12px; left: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--green);
+            padding: 5px 9px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10001;
+        }
+        .edit-toggle.show, .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .edit-toggle.active {
+            background: var(--green-dim);
+            color: #0d1117;
+            border-color: var(--green);
+        }
+        /* Edit mode: hoverable highlight on editable elements */
+        body.edit-mode [data-ed] {
+            outline: 1px dashed rgba(57, 211, 83, 0.35);
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        body.edit-mode [data-ed]:hover {
+            background: rgba(57, 211, 83, 0.08);
+            outline-color: rgba(57, 211, 83, 0.7);
+        }
+        /* Floating edit overlay */
+        #edit-overlay {
+            position: fixed;
+            background: #161b22;
+            border: 1.5px solid #39d353;
+            border-radius: 5px;
+            z-index: 99999;
+            padding: 5px 9px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #e6edf3;
+            outline: none;
+            white-space: pre-wrap;
+            word-break: break-word;
+            box-shadow: 0 0 0 3px rgba(57, 211, 83, 0.18), 0 4px 16px rgba(0,0,0,0.5);
+            min-width: 120px;
+            min-height: 1.4em;
+        }
+
+        /* ===================================================
+           TITLE SLIDE SPECIFICS
+           =================================================== */
+        .title-slide .slide-content {
+            justify-content: center;
+            padding-left: calc(var(--slide-padding) + min(3vw, 2.5rem));
+        }
+        .big-comment {
+            font-size: clamp(0.65rem, 1.1vw, 0.85rem);
+            color: var(--text-secondary);
+            margin-bottom: clamp(0.4rem, 1.5vw, 1rem);
+            font-style: italic;
+        }
+        .subtitle-comment {
+            color: #6e7681;
+            font-size: clamp(0.7rem, 1.3vw, 1rem);
+            font-style: italic;
+            margin-top: clamp(0.2rem, 0.8vw, 0.5rem);
+        }
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(0.4rem, 1vw, 0.75rem);
+            margin-top: clamp(0.75rem, 2vw, 1.5rem);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Nav dots -->
+    <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+
+    <!-- Inline edit hotzone + toggle -->
+    <div class="edit-hotzone" id="editHotzone"></div>
+    <button class="edit-toggle" id="editToggle" title="Edit mode (E key)">✏ edit</button>
+
+
+    <!-- ====================================================
+         SLIDE 01 · TITLE
+         ==================================================== -->
+    <section class="slide title-slide" id="slide-0">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">app_dev_sharing<span class="ext">.swift</span></span>
+            <span class="slide-num">01 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="big-comment reveal"><span class="c-comment">// 2026 · 内部分享</span></p>
+            <h1 class="title-giant reveal">人人都可以开发App<span class="cursor"></span></h1>
+            <p class="subtitle-comment reveal"><span class="c-comment">// 一次用 AI 做应用的冒险</span></p>
+            <div class="divider reveal" style="max-width: 280px;"></div>
+            <div class="tag-row reveal">
+                <span class="tag">Swift / SwiftUI</span>
+                <span class="tag blue">Trae + AI</span>
+                <span class="tag orange">从零到上架</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left">
+                <span>◉ NORMAL</span>
+                <span>main</span>
+                <span>UTF-8</span>
+            </div>
+            <span>App 开发分享 · 2025</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 02 · AGENDA
+         ==================================================== -->
+    <section class="slide" id="slide-1">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">agenda<span class="ext">.json</span></span>
+            <span class="slide-num">02 / 14</span>
+        </div>
+
+        <div class="slide-content">
+            <p class="sec-label reveal">今天聊什么</p>
+            <h2 class="sec-title reveal">目录</h2>
+
+            <div class="code-block reveal stagger">
+                <div class="code-line"><span class="ln">1</span><span class="c-keyword">const</span> <span class="c-variable">&nbsp;agenda</span> = {</div>
+                <div class="code-line"><span class="ln">2</span>&nbsp;&nbsp;<span class="c-number">01</span>: <span class="c-string">"开发初衷与背景"</span>,&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-comment">// 为什么要做？</span></div>
+                <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-number">02</span>: <span class="c-string">"工具与账号准备"</span>,&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-comment">// 99 刀 / 年起步</span></div>
+                <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-number">03</span>: <span class="c-string">"开发流程与实践"</span>,&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-comment">// 规划、编码、调试、配置、审核</span></div>
+                <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;<span class="c-number">04</span>: <span class="c-string">"运营与变现"</span>,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-comment">// 上架之后才是真正开始</span></div>
+                <div class="code-line"><span class="ln">6</span>};</div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>agenda.json</span></div>
+            <span>5 sections</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 03 · 为什么做 App
+         ==================================================== -->
+    <section class="slide" id="slide-2">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">motivation<span class="ext">.md</span></span>
+            <span class="slide-num">03 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 01 — 开发初衷</p>
+            <h2 class="sec-title reveal">为什么要做 App？</h2>
+
+            <ul class="t-list reveal">
+                <li><span data-ed>孩子的学习需求 — 市面工具不称手，干脆自己做</span></li>
+                <li><span data-ed>AI 编程热潮 — Cursor、Trae让非专业开发者也能写代码</span></li>
+                <li><span data-ed>好奇心驱动 — 想亲手走一遍完整的 App 诞生流程</span></li>
+            </ul>
+
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                <span class="c-comment">// 核心：工具需求 + 时机成熟 + 好奇心</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>motivation.md</span></div>
+            <span>Section 01</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 04 · Apps 概览
+         ==================================================== -->
+    <section class="slide" id="slide-3">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">portfolio<span class="ext">.swift</span></span>
+            <span class="slide-num">04 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 01 — 已开发的 App</p>
+            <h2 class="sec-title reveal">我的App们</h2>
+
+            <div class="two-col reveal">
+                <!-- Left: apps screenshot -->
+                <div style="display:flex; align-items:center; justify-content:center; background:var(--bg-secondary); border:1px solid var(--border); border-radius:8px; overflow:hidden; max-height:min(50vh,400px);">
+                    <img src="apps.png" alt="App 截图" style="width:100%; height:100%; object-fit:contain; display:block; max-height:min(50vh,400px);">
+                </div>
+
+                <!-- Right: meta cards -->
+                <div style="display: flex; flex-direction: column; gap: var(--element-gap);">
+                    <div class="tool-card">
+                        <div class="tool-name">学习类为主</div>
+                        <div class="tool-desc" data-ed>孩子学习辅助</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-name" style="color: var(--green);">工具类</div>
+                        <div class="tool-desc" data-ed>日常工具类、记录想法、生成宣传图</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-name" style="color: var(--accent-orange);">娱乐类</div>
+                        <div class="tool-desc" data-ed data-ed>游戏擦边</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>portfolio.swift</span></div>
+            <span>已上架 App Store</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 05 · 账号注册
+         ==================================================== -->
+    <section class="slide" id="slide-4">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">setup<span class="ext">.sh</span></span>
+            <span class="slide-num">05 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 02 — 工具与账号</p>
+            <h2 class="sec-title reveal">账号注册</h2>
+
+            <div class="code-block reveal">
+                <div class="code-line"><span class="ln">1</span><span class="c-comment"># Apple Developer Program</span></div>
+                <div class="code-line"><span class="ln">2</span><span class="prompt">$</span> <span class="c-green">register</span> --type <span class="c-string">&nbsp;individual</span></div>
+                <div class="code-line"><span class="ln">3</span></div>
+                <div class="code-line"><span class="ln">4</span><span class="c-variable">annual_fee</span> = <span class="c-number">99</span> <span class="c-comment">// 刀 / 年</span></div>
+                <div class="code-line"><span class="ln">5</span><span class="c-variable">activation</span> = <span class="c-string">"审核后生效，时间不固定"</span></div>
+                <div class="code-line"><span class="ln">6</span></div>
+                <div class="code-line"><span class="ln">7</span><span class="c-keyword">if</span> (!<span class="c-variable">activated</span>) {</div>
+                <div class="code-line"><span class="ln">8</span>&nbsp;&nbsp;<span class="c-function">wait</span>(); <span class="c-function">checkEmail</span>(); <span class="c-comment">// 耐心等待</span></div>
+                <div class="code-line"><span class="ln">9</span>}</div>
+            </div>
+
+            <div class="callout warn reveal" style="margin-top: var(--element-gap);">
+                <span style="color: var(--accent-orange);">⚠&nbsp;</span>
+                <span style="font-size: var(--small-size);" data-ed>提前注册！账号生效需要时间，上架前务必提前几天准备好</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>setup.sh</span></div>
+            <span>Section 02</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 06 · 使用工具
+         ==================================================== -->
+    <section class="slide" id="slide-5">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">toolchain<span class="ext">.yaml</span></span>
+            <span class="slide-num">06 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 02 — 工具与账号</p>
+            <h2 class="sec-title reveal">使用工具</h2>
+
+            <div class="grid-2 reveal stagger">
+                <div class="tool-card">
+                    <div class="tool-name">Trae</div>
+                    <div class="tool-desc">AI 辅助编程 IDE<br>
+                        <span class="tag" style="margin-top: 0.4em; display: inline-flex;">主力编码工具</span>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-name">Xcode</div>
+                    <div class="tool-desc">Apple 官方 IDE<br>
+                        <span class="tag blue" style="margin-top: 0.4em; display: inline-flex;">调试 / 打包 / 上传</span>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-name">豆包</div>
+                    <div class="tool-desc">AI 数据整理与内容处理<br>
+                        <span class="tag orange" style="margin-top: 0.4em; display: inline-flex;">文案 / 数据/ 生图</span>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-name">美图秀秀 / AI 图片工具</div>
+                    <div class="tool-desc">截图美化 · 抠图去水印<br>
+                        <span class="tag" style="margin-top: 0.4em; display: inline-flex;">素材准备</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>toolchain.yaml</span></div>
+            <span>4 tools configured</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 07 · 先规划再动手
+         ==================================================== -->
+    <section class="slide" id="slide-6">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">planning<span class="ext">.md</span></span>
+            <span class="slide-num">07 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 03 — 开发流程</p>
+            <h2 class="sec-title reveal">先规划，再动手</h2>
+
+            <ul class="t-list reveal">
+                <li><span data-ed>整体规划优先 — 提前设计功能列表和数据结构</span></li>
+                <li><span data-ed>不要边做边想 — 后期大改代价极高</span></li>
+                <li><span data-ed>功能列表 → 数据模型 → UI 草图，按顺序来</span></li>
+                <li><span data-ed>数据结构确定后再开始写代码</span></li>
+            </ul>
+
+            <div class="callout reveal" style="margin-top: var(--content-gap);">
+                <span class="c-comment">// 血泪经验：少规划 1 小时 = 多返工 10 小时</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>planning.md</span></div>
+            <span>Section 03 · 规划设计</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 08 · 模块化开发
+         ==================================================== -->
+    <section class="slide" id="slide-7">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">architecture<span class="ext">.swift</span></span>
+            <span class="slide-num">08 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 03 — 开发流程</p>
+            <h2 class="sec-title reveal">模块化开发</h2>
+
+            <div class="two-col reveal">
+                <div class="code-block">
+                    <div class="code-line"><span class="ln">1</span><span class="c-comment">// AI推荐目录结构</span></div>
+                    <div class="code-line"><span class="ln">2</span><span class="c-green">Models</span>/</div>
+                    <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;└─ <span class="c-property">User.swift</span></div>
+                    <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;└─ <span class="c-property">Item.swift</span></div>
+                    <div class="code-line"><span class="ln">5</span><span class="c-green">Views</span>/</div>
+                    <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;└─ <span class="c-property">HomeView.swift</span></div>
+                    <div class="code-line"><span class="ln">7</span>&nbsp;&nbsp;└─ <span class="c-property">DetailView.swift</span></div>
+                    <div class="code-line"><span class="ln">8</span><span class="c-green">Utils</span>/</div>
+                    <div class="code-line"><span class="ln">9</span>&nbsp;&nbsp;└─ <span class="c-property">Helpers.swift</span></div>
+                </div>
+
+                <ul class="t-list" style="margin-top: 0;">
+                    <li><span data-ed>Model / View 分文件管理</span></li>
+                    <li><span data-ed>功能拆分成独立小模块</span></li>
+                    <li><span data-ed>提升可读性，便于后期维护</span></li>
+                    <li><span data-ed>减少 AI 大改的可能</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>architecture.swift</span></div>
+            <span>MVC pattern</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 09 · AI 辅助编码
+         ==================================================== -->
+    <section class="slide" id="slide-8">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">coding<span class="ext">.log</span></span>
+            <span class="slide-num">09 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 03 — 开发流程</p>
+            <h2 class="sec-title reveal">AI 编码与人类Review</h2>
+
+            <ul class="t-list reveal" style="margin-bottom: var(--content-gap);">
+                <li><span data-ed>AI 写初稿 — Trae 快速生成样板代码</span></li>
+                <li><span data-ed>UI 调整是大头 — 20%功能 vs 80%UI</span></li>
+                <li><span data-ed>亲自review — 学习的同时，保证逻辑正确性</span></li>
+            </ul>
+
+            <div class="code-block reveal">
+                <div class="code-line"><span class="ln">1</span><span class="c-comment">// AI 的正确使用姿势</span></div>
+                <div class="code-line"><span class="ln">2</span><span class="c-keyword">while</span> (!<span class="c-variable">satisfied</span>) {</div>
+                <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-variable">draft</span> = <span class="c-function">AI.generate</span>(<span class="c-variable">requirement</span>);</div>
+                <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-function">review</span>(<span class="c-variable">draft</span>); &nbsp;&nbsp;<span class="c-comment">// 不能直接用！</span></div>
+                <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;<span class="c-function">refine</span>(<span class="c-variable">draft</span>); &nbsp;&nbsp;<span class="c-comment">// 自己调整细节</span></div>
+                <div class="code-line"><span class="ln">6</span>}</div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>coding.log</span></div>
+            <span>AI-assisted workflow</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 10 · Code Review — Map 优化
+         ==================================================== -->
+    <section class="slide" id="slide-9">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">code_review<span class="ext">.diff</span></span>
+            <span class="slide-num">10 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 03 — 代码 Review</p>
+            <h2 class="sec-title reveal">AI 代码 ≠ 完美代码</h2>
+
+            <p class="reveal" style="font-size: var(--small-size); color: var(--text-secondary); margin-bottom: var(--element-gap);">
+                <span class="c-comment">// 真实案例：晚安电台性能优化（Map查找+区域分块）</span>
+            </p>
+
+            <div class="code-block reveal">
+                <span class="diff-add">// 解决转动地球计算圈内站点的性能问题</span>
+                <br>
+                <span class="diff-del">// ✗ AI 生成版本 — 移动就遍历整个数组计算中心距离</span>
+                <span class="diff-del">let items = items.filter { distance(item.pos, focusArea.pos) &lt; radius }</span>
+                <br>
+                <span class="diff-add">// ✓ 优化后 — 预处理区域分块, 遍历分块 + 延时计算</span>
+                <span class="diff-add">let blocks = items.splitByLatLng()</span>
+                <span class="diff-add">let candidateBlocks = blocks.filter { distance(block.center_pos, focusArea.pos) &lt; radius }</span>
+                <span class="diff-add">let items = candidateBlocks.items.filter { distance(item.pos, focusArea.pos) &lt; radius }</span>
+            </div>
+
+            <div class="callout danger reveal" style="margin-top: var(--element-gap);">
+                <span style="color: var(--accent-red);">⚠&nbsp;</span>
+                <span style="font-size: var(--small-size);" data-ed>AI 不了解你的数据规模 — 性能隐患需要自己去发现和修复</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>code_review.diff</span></div>
+            <span>O(n) → O(1)</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 11 · 测试与配置
+         ==================================================== -->
+    <section class="slide" id="slide-10">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">release_checklist<span class="ext">.sh</span></span>
+            <span class="slide-num">11 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 03 — 测试与配置</p>
+            <h2 class="sec-title reveal">测试 &amp; 上架配置清单</h2>
+
+            <div class="two-col reveal">
+                <div>
+                    <p class="col-label"><span class="c-keyword">// 测试方式</span></p>
+                    <ul class="t-list">
+                        <li><span data-ed>模拟器测试 (Xcode Simulator)</span></li>
+                        <li><span data-ed>真机实测 — 必须！体验差异很大</span></li>
+                        <li><span data-ed>多机型 / 系统版本覆盖</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="col-label"><span class="c-keyword">// 上架前配置</span></p>
+                    <ul class="t-list">
+                        <li><span data-ed>App 名字 &amp; 图标（所有尺寸）</span></li>
+                        <li><span data-ed>打包 → Archive → 上传</span></li>
+                        <li><span data-ed>隐私政策 URL（必填！）</span></li>
+                        <li><span data-ed>截图 &amp; 宣传文案</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>release_checklist.sh</span></div>
+            <span>Section 03 complete</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 12 · App Store 审核
+         ==================================================== -->
+    <section class="slide" id="slide-11">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">review<span class="ext">.log</span></span>
+            <span class="slide-num">12 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 03 — 开发流程</p>
+            <h2 class="sec-title reveal">App Store 审核</h2>
+
+            <div class="two-col reveal">
+                <div>
+                    <p class="col-label"><span class="tag red" style="font-size: var(--small-size);">❌ 被打回的常见原因</span></p>
+                    <ul class="t-list" style="margin-top: var(--element-gap);">
+                        <li><span data-ed>功能描述与实际不符</span></li>
+                        <li><span data-ed>缺少隐私政策页面</span></li>
+                        <li><span data-ed>未提供测试账号</span></li>
+                        <li><span data-ed>截图尺寸 / 内容不合规</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="col-label"><span class="tag" style="font-size: var(--small-size);">✓ 处理方式</span></p>
+                    <ul class="t-list" style="margin-top: var(--element-gap);">
+                        <li><span data-ed>仔细阅读拒绝邮件，逐条对应</span></li>
+                        <li><span data-ed>不懂就问 AI，帮你解读规则</span></li>
+                        <li><span data-ed>修改后重新提交，可申诉</span></li>
+                        <li><span data-ed>耐心等待，通常 1-3 天</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>review.log</span></div>
+            <span>Section 04</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 13 · 运营之困
+         ==================================================== -->
+    <section class="slide" id="slide-12">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">marketing<span class="ext">.err</span></span>
+            <span class="slide-num">13 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 04 — 运营与变现</p>
+            <h2 class="sec-title reveal">开发完了，然后呢？</h2>
+
+            <div class="code-block reveal">
+                <div class="code-line"><span class="ln">1</span><span class="c-comment">// 残酷的现实</span></div>
+                <div class="code-line"><span class="ln">2</span><span class="c-variable">dev_difficulty</span>&nbsp;&nbsp;&nbsp;&nbsp;= <span class="c-number">7</span>; <span class="c-comment">// /10</span></div>
+                <div class="code-line"><span class="ln">3</span><span class="c-variable">market_difficulty</span> = <span class="c-number">10</span>; <span class="c-comment">// /10  😅</span></div>
+                <div class="code-line"><span class="ln">4</span></div>
+                <div class="code-line"><span class="ln">5</span><span class="c-comment">// 遇到的坑</span></div>
+                <div class="code-line"><span class="ln">6</span><span class="c-keyword">throw</span> <span class="c-function">Error</span>(<span class="c-string">"市场竞争激烈，用户根本找不到你"</span>);</div>
+                <div class="code-line"><span class="ln">7</span><span class="c-keyword">throw</span> <span class="c-function">Error</span>(<span class="c-string">"小红书封禁推广内容，流量受限"</span>);</div>
+                <div class="code-line"><span class="ln">8</span><span class="c-keyword">throw</span> <span class="c-function">Error</span>(<span class="c-string">"自然增长极其缓慢"</span>);</div>
+            </div>
+
+            <div class="callout danger reveal" style="margin-top: var(--element-gap);">
+                <span style="color: var(--accent-red); font-size: var(--small-size);">✗&nbsp;</span>
+                <span style="font-size: var(--small-size);" data-ed>上架 ≠ 有用户。做好产品只是万里长征的第一步。</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left">
+                <span>◉ NORMAL</span>
+                <span>marketing.err</span>
+                <span class="status-red">3 errors</span>
+            </div>
+            <span>Section 05</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 14 · 运营策略 + 总结
+         ==================================================== -->
+    <section class="slide" id="slide-13">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">README<span class="ext">.md</span></span>
+            <span class="slide-num">14 / 14</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 04 + 总结</p>
+            <h2 class="sec-title reveal">运营策略 &amp; 一些感悟</h2>
+
+            <div class="two-col reveal">
+                <div>
+                    <p class="col-label"><span class="c-keyword">// 正在尝试的方向</span></p>
+                    <ul class="t-list">
+                        <li><span data-ed>软文 &amp; 使用心得分享</span></li>
+                        <li><span data-ed>增加付费功能</span></li>
+                        <li><span data-ed>ASO 优化（关键词排名）</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="col-label"><span class="c-comment">// 最大的收获</span></p>
+                    <ul class="t-list">
+                        <li><span data-ed>AI 真的能让普通人做出 App</span></li>
+                        <li><span data-ed>技术门槛降低了，别的都没有</span></li>
+                        <li><span data-ed>完整走一遍，值得！</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="callout reveal" style="margin-top: var(--content-gap); text-align: center; padding: clamp(0.6rem, 1.5vw, 1.1rem);">
+                <span style="color: var(--green); font-size: clamp(0.85rem, 1.8vw, 1.2rem); font-weight: 600;">
+                    感谢收看 — 欢迎交流<span class="cursor"></span>
+                </span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>README.md</span></div>
+            <span>14 / 14 slides · App 开发分享 · 2025</span>
+        </div>
+    </section>
+
+
+    <script>
+        /* ===================================================
+           SLIDE PRESENTATION CONTROLLER
+           =================================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.totalSlides = this.slides.length;
+
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupMouseWheel();
+                this.setupProgressBar();
+                this.setupNavDots();
+
+                // Mark first slide visible immediately
+                this.slides[0].classList.add('visible');
+            }
+
+            /* Intersection Observer — triggers .reveal animations */
+            setupIntersectionObserver() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            this.currentSlide = Array.from(this.slides).indexOf(entry.target);
+                            this.updateProgress();
+                            this.updateNavDots();
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            /* Navigate to a slide index */
+            goTo(index) {
+                if (index < 0 || index >= this.totalSlides) return;
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+
+            /* Keyboard: arrows, space, page up/down */
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.target.getAttribute('contenteditable') === 'true') return;
+                    switch (e.key) {
+                        case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                            e.preventDefault(); this.goTo(this.currentSlide + 1); break;
+                        case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                            e.preventDefault(); this.goTo(this.currentSlide - 1); break;
+                        case 'Home':
+                            e.preventDefault(); this.goTo(0); break;
+                        case 'End':
+                            e.preventDefault(); this.goTo(this.totalSlides - 1); break;
+                    }
+                });
+            }
+
+            /* Touch / swipe support */
+            setupTouchNav() {
+                let startY = 0, startX = 0;
+                document.addEventListener('touchstart', (e) => {
+                    startY = e.touches[0].clientY;
+                    startX = e.touches[0].clientX;
+                }, { passive: true });
+                document.addEventListener('touchend', (e) => {
+                    const dy = startY - e.changedTouches[0].clientY;
+                    const dx = startX - e.changedTouches[0].clientX;
+                    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 50) {
+                        this.goTo(this.currentSlide + (dy > 0 ? 1 : -1));
+                    }
+                }, { passive: true });
+            }
+
+            /* Mouse wheel (throttled, disabled during edit mode) */
+            setupMouseWheel() {
+                let last = 0;
+                document.addEventListener('wheel', (e) => {
+                    if (document.body.classList.contains('edit-mode')) return;
+                    const now = Date.now();
+                    if (now - last < 800) return;
+                    last = now;
+                    this.goTo(this.currentSlide + (e.deltaY > 0 ? 1 : -1));
+                }, { passive: true });
+            }
+
+            /* Progress bar */
+            setupProgressBar() {
+                this.progressEl = document.getElementById('progressBar');
+                this.updateProgress();
+            }
+            updateProgress() {
+                if (this.progressEl) {
+                    const pct = ((this.currentSlide + 1) / this.totalSlides) * 100;
+                    this.progressEl.style.width = pct + '%';
+                }
+            }
+
+            /* Navigation dots */
+            setupNavDots() {
+                const nav = document.getElementById('navDots');
+                if (!nav) return;
+                this.slides.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+                    dot.setAttribute('aria-label', `Slide ${i + 1}`);
+                    dot.setAttribute('role', 'button');
+                    dot.setAttribute('tabindex', '0');
+                    dot.addEventListener('click', () => this.goTo(i));
+                    dot.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') this.goTo(i);
+                    });
+                    nav.appendChild(dot);
+                });
+            }
+            updateNavDots() {
+                document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === this.currentSlide);
+                });
+            }
+        }
+
+        /* ===================================================
+           INLINE EDITOR
+           Overlay approach: clicking a [data-ed] element pops up
+           a floating editable div positioned over it. Works in all
+           browsers regardless of scroll-snap or overflow:hidden.
+           =================================================== */
+        class InlineEditor {
+            constructor() {
+                this.isActive = false;
+                this.storageKey = 'app-dev-slides-v1';
+                this.activeTarget = null;
+                this.loadSaved();
+            }
+
+            toggleEditMode() {
+                this.isActive = !this.isActive;
+                const toggle = document.getElementById('editToggle');
+                document.body.classList.toggle('edit-mode', this.isActive);
+                toggle.classList.toggle('active', this.isActive);
+                toggle.textContent = this.isActive ? '✓ done' : '✏ edit';
+
+                if (this.isActive) {
+                    // Attach click handlers to every [data-ed] element
+                    document.querySelectorAll('[data-ed]').forEach(el => {
+                        el._edClick = (e) => { e.stopPropagation(); this.openOverlay(el); };
+                        el.addEventListener('click', el._edClick);
+                    });
+                } else {
+                    // Detach click handlers; close any open overlay
+                    this.closeOverlay(true);
+                    document.querySelectorAll('[data-ed]').forEach(el => {
+                        if (el._edClick) { el.removeEventListener('click', el._edClick); delete el._edClick; }
+                    });
+                }
+            }
+
+            openOverlay(target) {
+                // Close previous overlay if open
+                this.closeOverlay(true);
+                this.activeTarget = target;
+
+                const rect = target.getBoundingClientRect();
+                const computed = window.getComputedStyle(target);
+
+                const overlay = document.createElement('div');
+                overlay.id = 'edit-overlay';
+                overlay.contentEditable = 'true';
+                overlay.spellcheck = false;
+                overlay.textContent = target.textContent;
+
+                // Match position and font size of the original element
+                overlay.style.top    = rect.top + 'px';
+                overlay.style.left   = rect.left + 'px';
+                overlay.style.width  = Math.max(rect.width, 160) + 'px';
+                overlay.style.fontSize = computed.fontSize;
+                overlay.style.lineHeight = computed.lineHeight;
+
+                document.body.appendChild(overlay);
+
+                // Select all text and focus
+                overlay.focus();
+                const range = document.createRange();
+                range.selectNodeContents(overlay);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+
+                // Confirm on blur
+                overlay.addEventListener('blur', () => this.closeOverlay(true), { once: true });
+
+                // Enter = confirm, Escape = cancel, stop all key propagation
+                overlay.addEventListener('keydown', (e) => {
+                    e.stopPropagation();
+                    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); overlay.blur(); }
+                    if (e.key === 'Escape') { this.closeOverlay(false); }
+                });
+            }
+
+            closeOverlay(save) {
+                const overlay = document.getElementById('edit-overlay');
+                if (!overlay) return;
+                if (save && this.activeTarget) {
+                    this.activeTarget.textContent = overlay.textContent;
+                    this.save();
+                }
+                overlay.remove();
+                this.activeTarget = null;
+            }
+
+            save() {
+                const data = {};
+                document.querySelectorAll('[data-ed]').forEach((el, i) => {
+                    data['ed-' + i] = el.textContent;
+                });
+                try { localStorage.setItem(this.storageKey, JSON.stringify(data)); } catch (e) {}
+            }
+
+            loadSaved() {
+                try {
+                    const data = JSON.parse(localStorage.getItem(this.storageKey) || '{}');
+                    const els = document.querySelectorAll('[data-ed]');
+                    els.forEach((el, i) => {
+                        if (data['ed-' + i] !== undefined) el.textContent = data['ed-' + i];
+                    });
+                } catch (e) {}
+            }
+        }
+
+        /* ===================================================
+           INIT
+           =================================================== */
+        const presentation = new SlidePresentation();
+        const editor = new InlineEditor();
+
+        /* Hotzone hover logic (JS-based, not CSS ~, to avoid pointer-events issue) */
+        const hotzone = document.getElementById('editHotzone');
+        const editToggle = document.getElementById('editToggle');
+        let hideTimeout = null;
+
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            editToggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+        editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        editToggle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+
+        hotzone.addEventListener('click', () => editor.toggleEditMode());
+        editToggle.addEventListener('click', () => editor.toggleEditMode());
+
+        /* E key toggles edit mode */
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && document.activeElement.contentEditable !== 'true') {
+                editor.toggleEditMode();
+            }
+        });
+    </script>
+</body>
+</html>
