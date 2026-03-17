@@ -643,7 +643,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">app_dev_sharing<span class="ext">.swift</span></span>
-            <span class="slide-num">01 / 14</span>
+            <span class="slide-num">01 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -678,7 +678,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">agenda<span class="ext">.json</span></span>
-            <span class="slide-num">02 / 14</span>
+            <span class="slide-num">02 / 16</span>
         </div>
 
         <div class="slide-content">
@@ -711,7 +711,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">motivation<span class="ext">.md</span></span>
-            <span class="slide-num">03 / 14</span>
+            <span class="slide-num">03 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -745,7 +745,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">portfolio<span class="ext">.swift</span></span>
-            <span class="slide-num">04 / 14</span>
+            <span class="slide-num">04 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -792,7 +792,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">setup<span class="ext">.sh</span></span>
-            <span class="slide-num">05 / 14</span>
+            <span class="slide-num">05 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -833,7 +833,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">toolchain<span class="ext">.yaml</span></span>
-            <span class="slide-num">06 / 14</span>
+            <span class="slide-num">06 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -884,7 +884,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">planning<span class="ext">.md</span></span>
-            <span class="slide-num">07 / 14</span>
+            <span class="slide-num">07 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -919,7 +919,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">architecture<span class="ext">.swift</span></span>
-            <span class="slide-num">08 / 14</span>
+            <span class="slide-num">08 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -964,7 +964,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">coding<span class="ext">.log</span></span>
-            <span class="slide-num">09 / 14</span>
+            <span class="slide-num">09 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -995,7 +995,80 @@
 
 
     <!-- ====================================================
-         SLIDE 10 · Code Review — Map 优化
+         SLIDE 10 · SwiftUI 基础
+         ==================================================== -->
+    <section class="slide" id="slide-swiftui-basics">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">SwiftUI_basics<span class="ext">.swift</span></span>
+            <span class="slide-num">10 / 16</span>
+        </div>
+
+        <div class="slide-content stagger">
+            <p class="sec-label reveal">Section 03 — 开发基础</p>
+            <h2 class="sec-title reveal">SwiftUI 核心概念</h2>
+
+            <div class="two-col reveal" style="align-items: start;">
+
+                <!-- LEFT: 布局 -->
+                <div>
+                    <p class="col-label"><span class="c-keyword">// 布局容器</span></p>
+                    <div class="code-block" style="font-size: var(--code-size);">
+                        <div class="code-line"><span class="ln">1</span><span class="c-comment">// 垂直排列</span></div>
+                        <div class="code-line"><span class="ln">2</span><span class="c-keyword">struct</span> <span class="c-green">&nbsp;MyView</span>: <span class="c-property">&nbsp;View</span> {</div>
+                        <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-keyword">var</span> <span class="c-variable">&nbsp;body</span>: <span class="c-keyword">&nbsp;some</span> <span class="c-property">&nbsp;View</span> {</div>
+                        <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-green">VStack</span>(spacing: <span class="c-number">12</span>) {</div>
+                        <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-green">Text</span>(<span class="c-string">"标题"</span>)</div>
+                        <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-green">Text</span>(<span class="c-string">"副标题"</span>)</div>
+                        <div class="code-line"><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+                        <div class="code-line"><span class="ln">8</span>&nbsp;&nbsp;}</div>
+                        <div class="code-line"><span class="ln">9</span>}</div>
+                    </div>
+                    <ul class="t-list" style="margin-top: var(--element-gap);">
+                        <li><span class="c-green">VStack</span><span style="color:var(--text-secondary)"> — 垂直方向堆叠子视图</span></li>
+                        <li><span class="c-green">HStack</span><span style="color:var(--text-secondary)"> — 水平方向排列子视图</span></li>
+                        <li><span class="c-green">ZStack</span><span style="color:var(--text-secondary)"> — 层叠，后面的在上层</span></li>
+                        <li><span class="c-green">ScrollView</span><span style="color:var(--text-secondary)"> — 可滚动容器，包裹内容即可</span></li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT: 状态管理 -->
+                <div>
+                    <p class="col-label"><span class="c-keyword">// 状态管理</span></p>
+                    <div class="code-block" style="font-size: var(--code-size);">
+                        <div class="code-line"><span class="ln">1</span><span class="c-comment">// 父组件持有状态</span></div>
+                        <div class="code-line"><span class="ln">2</span><span class="c-keyword">struct</span> <span class="c-green">&nbsp;Parent</span>: <span class="c-property">&nbsp;View</span> {</div>
+                        <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-keyword">@State private var</span> <span class="c-variable">&nbsp;count</span> = <span class="c-number">0</span></div>
+                        <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-keyword">var</span> <span class="c-variable">&nbsp;body</span>: <span class="c-keyword">&nbsp;some</span> <span class="c-property">&nbsp;View</span> {</div>
+                        <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-green">Child</span>(count: <span class="c-keyword">$</span><span class="c-variable">count</span>)</div>
+                        <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;}</div>
+                        <div class="code-line"><span class="ln">7</span>}</div>
+                        <div class="code-line"><span class="ln">8</span><span class="c-comment">// 子组件接收绑定</span></div>
+                        <div class="code-line"><span class="ln">9</span><span class="c-keyword">struct</span> <span class="c-green">&nbsp;Child</span>: <span class="c-property">&nbsp;View</span> {</div>
+                        <div class="code-line"><span class="ln">10</span>&nbsp;&nbsp;<span class="c-keyword">@Binding var</span> <span class="c-variable">&nbsp;count</span>: <span class="c-property">&nbsp;Int</span></div>
+                        <div class="code-line"><span class="ln">11</span>}</div>
+                    </div>
+                    <ul class="t-list" style="margin-top: var(--element-gap);">
+                        <li><span class="c-keyword">@State</span><span style="color:var(--text-secondary)"> — 视图自己的状态，改变触发重绘</span></li>
+                        <li><span class="c-keyword">@Binding</span><span style="color:var(--text-secondary)"> — 传入父视图的状态引用，双向同步</span></li>
+                        <li><span style="color:var(--accent-orange);">$</span><span style="color:var(--text-secondary)"> — 加 $ 前缀传递 Binding，去掉读取值</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>SwiftUI_basics.swift</span></div>
+            <span>Declarative UI</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 11 · Code Review — Map 优化
          ==================================================== -->
     <section class="slide" id="slide-9">
         <div class="file-header">
@@ -1003,33 +1076,117 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">code_review<span class="ext">.diff</span></span>
-            <span class="slide-num">10 / 14</span>
+            <span class="slide-num">11 / 16</span>
         </div>
 
-        <div class="slide-content stagger">
-            <p class="sec-label reveal">Section 03 — 代码 Review</p>
-            <h2 class="sec-title reveal">AI 代码 ≠ 完美代码</h2>
+        <div style="display:flex; flex:1; gap: clamp(1rem,3vw,2.5rem); overflow:hidden; min-height:0;">
 
-            <p class="reveal" style="font-size: var(--small-size); color: var(--text-secondary); margin-bottom: var(--element-gap);">
-                <span class="c-comment">// 真实案例：晚安电台性能优化（Map查找+区域分块）</span>
-            </p>
+            <!-- LEFT 70% — existing content -->
+            <div class="slide-content stagger" style="flex:7; min-width:0;">
+                <p class="sec-label reveal">Section 03 — 代码 Review</p>
+                <h2 class="sec-title reveal">AI 代码 ≠ 完美代码</h2>
 
-            <div class="code-block reveal">
-                <span class="diff-add">// 解决转动地球计算圈内站点的性能问题</span>
-                <br>
-                <span class="diff-del">// ✗ AI 生成版本 — 移动就遍历整个数组计算中心距离</span>
-                <span class="diff-del">let items = items.filter { distance(item.pos, focusArea.pos) &lt; radius }</span>
-                <br>
-                <span class="diff-add">// ✓ 优化后 — 预处理区域分块, 遍历分块 + 延时计算</span>
-                <span class="diff-add">let blocks = items.splitByLatLng()</span>
-                <span class="diff-add">let candidateBlocks = blocks.filter { distance(block.center_pos, focusArea.pos) &lt; radius }</span>
-                <span class="diff-add">let items = candidateBlocks.items.filter { distance(item.pos, focusArea.pos) &lt; radius }</span>
+                <p class="reveal" style="font-size: var(--small-size); color: var(--text-secondary); margin-bottom: var(--element-gap);">
+                    <span class="c-comment">// 真实案例：晚安电台性能优化（Map查找+区域分块）</span>
+                </p>
+
+                <div class="code-block reveal">
+                    <span class="diff-add">// 解决转动地球计算圈内站点的性能问题</span>
+                    <br>
+                    <span class="diff-del">// ✗ AI 生成版本 — 移动就遍历整个数组计算中心距离</span>
+                    <span class="diff-del">let items = items.filter { distance(item.pos, focusArea.pos) &lt; radius }</span>
+                    <br>
+                    <span class="diff-add">// ✓ 优化后 — 预处理区域分块, 遍历分块 + 延时计算</span>
+                    <span class="diff-add">let blocks = items.splitByLatLng()</span>
+                    <span class="diff-add">let candidateBlocks = blocks.filter { distance(block.center_pos, focusArea.pos) &lt; radius }</span>
+                    <span class="diff-add">let items = candidateBlocks.items.filter { distance(item.pos, focusArea.pos) &lt; radius }</span>
+                </div>
+
+                <div class="callout danger reveal" style="margin-top: var(--element-gap);">
+                    <span style="color: var(--accent-red);">⚠&nbsp;</span>
+                    <span style="font-size: var(--small-size);" data-ed>AI 不了解你的数据规模 — 性能隐患需要自己去发现和修复</span>
+                </div>
             </div>
 
-            <div class="callout danger reveal" style="margin-top: var(--element-gap);">
-                <span style="color: var(--accent-red);">⚠&nbsp;</span>
-                <span style="font-size: var(--small-size);" data-ed>AI 不了解你的数据规模 — 性能隐患需要自己去发现和修复</span>
+            <!-- RIGHT 30% — iPhone video -->
+            <div style="flex:3; display:flex; align-items:center; justify-content:center; min-width:0;">
+                <div style="
+                    position: relative;
+                    width: clamp(100px, 14vw, 180px);
+                    aspect-ratio: 9/19.5;
+                    background: #1a1a1a;
+                    border-radius: clamp(18px, 2.5vw, 32px);
+                    border: 2.5px solid #3a3a3c;
+                    box-shadow: 0 0 0 1px #111, 0 8px 40px rgba(0,0,0,0.7), inset 0 0 0 1px #2a2a2e;
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                ">
+                    <!-- Dynamic Island -->
+                    <div style="
+                        position: absolute;
+                        top: clamp(6px,0.8vw,10px);
+                        left: 50%;
+                        transform: translateX(-50%);
+                        width: 30%;
+                        height: clamp(10px,1.2vw,16px);
+                        background: #000;
+                        border-radius: 20px;
+                        z-index: 3;
+                    "></div>
+                    <!-- Screen video — replace src with your video file -->
+                    <video
+                        id="iphone-demo-video"
+                        src="good_night_radio.mp4"
+                        playsinline
+                        style="
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            object-position: top;
+                            display: block;
+                            cursor: pointer;
+                        "
+                        onclick="(function(v){
+                            if(v.paused){ v.play(); document.getElementById('iphone-play-btn').style.opacity='0'; }
+                            else { v.pause(); document.getElementById('iphone-play-btn').style.opacity='1'; }
+                        })(this)"
+                        onended="document.getElementById('iphone-play-btn').style.opacity='1'"
+                    ></video>
+                    <!-- Play button overlay -->
+                    <div id="iphone-play-btn" style="
+                        position: absolute;
+                        inset: 0;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 0.4em;
+                        cursor: pointer;
+                        transition: opacity 0.2s;
+                        z-index: 2;
+                    " onclick="(function(v,btn){
+                        if(v.src && v.readyState > 0){ v.play(); btn.style.opacity='0'; }
+                    })(document.getElementById('iphone-demo-video'), this)">
+                        <div style="
+                            width: clamp(24px,3vw,40px);
+                            height: clamp(24px,3vw,40px);
+                            background: rgba(255,255,255,0.15);
+                            backdrop-filter: blur(4px);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border: 1.5px solid rgba(255,255,255,0.3);
+                        ">
+                            <svg viewBox="0 0 24 24" style="width:45%;height:45%;fill:white;margin-left:10%">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
             </div>
+
         </div>
 
         <div class="status-bar">
@@ -1040,7 +1197,121 @@
 
 
     <!-- ====================================================
-         SLIDE 11 · 测试与配置
+         SLIDE 12 · 在 App 里使用大模型
+         ==================================================== -->
+    <section class="slide" id="slide-llm-in-app">
+        <div class="file-header">
+            <div class="file-dot dot-red"></div>
+            <div class="file-dot dot-yellow"></div>
+            <div class="file-dot dot-green"></div>
+            <span class="file-name">llm_integration<span class="ext">.swift</span></span>
+            <span class="slide-num">12 / 16</span>
+        </div>
+
+        <div style="display:flex; flex:1; gap: clamp(1rem,3vw,2.5rem); overflow:hidden; min-height:0;">
+
+            <!-- LEFT 70% -->
+            <div class="slide-content stagger" style="flex:7; min-width:0;">
+                <p class="sec-label reveal">Section 03 — AI 集成</p>
+                <h2 class="sec-title reveal">在 App 里调用大模型</h2>
+
+                <div class="code-block reveal" style="margin-bottom: var(--element-gap);">
+                    <div class="code-line"><span class="ln">1</span><span class="c-comment">// 海龟汤来了 — LLM 扮演主持人</span></div>
+                    <div class="code-line"><span class="ln">2</span><span class="c-keyword">func</span> <span class="c-green">askHost</span>(question: <span class="c-property">String</span>) <span class="c-keyword">async throws</span> {</div>
+                    <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-keyword">let</span> <span class="c-variable">prompt</span> = <span class="c-string">"你是海龟汤主持人，根据故事判断玩家提问..."</span></div>
+                    <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-keyword">let</span> <span class="c-variable">stream</span> = <span class="c-keyword">try await</span> <span class="c-green">openAI</span>.<span class="c-property">chatStream</span>(</div>
+                    <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;messages: [.<span class="c-property">system</span>(<span class="c-variable">prompt</span>), .<span class="c-property">user</span>(<span class="c-variable">question</span>)]</div>
+                    <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;)</div>
+                    <div class="code-line"><span class="ln">7</span>&nbsp;&nbsp;<span class="c-keyword">for try await</span> <span class="c-variable">chunk</span> <span class="c-keyword">in</span> <span class="c-variable">stream</span> { <span class="c-comment">/* 流式更新 UI */</span> }</div>
+                    <div class="code-line"><span class="ln">8</span>}</div>
+                </div>
+
+                <div class="two-col reveal" style="align-items: start; gap: var(--content-gap);">
+                    <ul class="t-list" style="margin-top: 0;">
+                        <li><span class="c-green">Streaming</span><span style="color:var(--text-secondary)"> — 流式输出，字符逐字出现，体验更自然</span></li>
+                        <li><span class="c-green">Prompt 设计</span><span style="color:var(--text-secondary)"> — 给 LLM 定角色是效果好坏的关键</span></li>
+                        <li><span class="c-green">上下文管理</span><span style="color:var(--text-secondary)"> — 携带对话历史，保持角色一致性</span></li>
+                    </ul>
+                    <ul class="t-list" style="margin-top: 0;">
+                        <li><span class="c-property">OpenAI / Claude</span><span style="color:var(--text-secondary)"> — 国际模型，效果强</span></li>
+                        <li><span class="c-property">DeepSeek / 通义</span><span style="color:var(--text-secondary)"> — 国内合规，成本低</span></li>
+                        <li><span style="color:var(--accent-orange);">⚠ Token 费用</span><span style="color:var(--text-secondary)"> — 注意用量，必要时加缓存</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- RIGHT 30% — iPhone screenshot -->
+            <div style="flex:3; display:flex; align-items:center; justify-content:center; min-width:0;">
+                <div style="
+                    position: relative;
+                    width: clamp(100px, 14vw, 180px);
+                    aspect-ratio: 9/19.5;
+                    background: #1a1a1a;
+                    border-radius: clamp(18px, 2.5vw, 32px);
+                    border: 2.5px solid #3a3a3c;
+                    box-shadow: 0 0 0 1px #111, 0 8px 40px rgba(0,0,0,0.7), inset 0 0 0 1px #2a2a2e;
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                ">
+                    <!-- Dynamic Island -->
+                    <div style="
+                        position: absolute;
+                        top: clamp(6px,0.8vw,10px);
+                        left: 50%;
+                        transform: translateX(-50%);
+                        width: 30%;
+                        height: clamp(10px,1.2vw,16px);
+                        background: #000;
+                        border-radius: 20px;
+                        z-index: 3;
+                    "></div>
+                    <!-- Screenshot — replace src with your image -->
+                    <img
+                        src=""
+                        alt="海龟汤来了 Screenshot"
+                        style="
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            object-position: top;
+                            display: block;
+                        "
+                        onerror="this.style.display='none'"
+                    >
+                    <!-- Placeholder -->
+                    <div style="
+                        position: absolute;
+                        inset: 0;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 0.5em;
+                        color: var(--text-dim);
+                        font-size: clamp(0.45rem, 0.7vw, 0.6rem);
+                        font-family: var(--font-mono);
+                        padding: 1em;
+                        text-align: center;
+                        pointer-events: none;
+                    ">
+                        <span style="font-size:1.8em;">🐢</span>
+                        <span>海龟汤来了<br>截图</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left"><span>◉ NORMAL</span><span>llm_integration.swift</span></div>
+            <span>streaming · prompt · context</span>
+        </div>
+    </section>
+
+
+    <!-- ====================================================
+         SLIDE 13 · 测试与配置
          ==================================================== -->
     <section class="slide" id="slide-10">
         <div class="file-header">
@@ -1048,7 +1319,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">release_checklist<span class="ext">.sh</span></span>
-            <span class="slide-num">11 / 14</span>
+            <span class="slide-num">13 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -1092,7 +1363,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">review<span class="ext">.log</span></span>
-            <span class="slide-num">12 / 14</span>
+            <span class="slide-num">14 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -1137,7 +1408,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">marketing<span class="ext">.err</span></span>
-            <span class="slide-num">13 / 14</span>
+            <span class="slide-num">15 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -1181,7 +1452,7 @@
             <div class="file-dot dot-yellow"></div>
             <div class="file-dot dot-green"></div>
             <span class="file-name">README<span class="ext">.md</span></span>
-            <span class="slide-num">14 / 14</span>
+            <span class="slide-num">16 / 16</span>
         </div>
 
         <div class="slide-content stagger">
@@ -1216,7 +1487,7 @@
 
         <div class="status-bar">
             <div class="status-left"><span>◉ NORMAL</span><span>README.md</span></div>
-            <span>14 / 14 slides · App 开发分享 · 2025</span>
+            <span>14 / 16 slides · App 开发分享 · 2025</span>
         </div>
     </section>
 
