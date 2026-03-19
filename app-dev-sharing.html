@@ -531,6 +531,30 @@
             box-shadow: 0 0 5px var(--green);
             transform: scale(1.8);
         }
+        .nav-dot[data-title] {
+            position: relative;
+        }
+        .nav-dot[data-title]::before {
+            content: attr(data-title);
+            position: absolute;
+            right: calc(100% + 10px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: clamp(0.55rem, 0.8vw, 0.7rem);
+            white-space: nowrap;
+            padding: 3px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+        .nav-dot[data-title]:hover::before {
+            opacity: 1;
+        }
 
         /* ===================================================
            INLINE EDIT MODE
@@ -619,6 +643,32 @@
             gap: clamp(0.4rem, 1vw, 0.75rem);
             margin-top: clamp(0.75rem, 2vw, 1.5rem);
         }
+        /* ===================================================
+           LIGHTBOX
+           =================================================== */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.85);
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+        #lightbox.active { display: flex; }
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 8px 60px rgba(0,0,0,0.8);
+        }
+        .zoomable {
+            cursor: zoom-in;
+            transition: opacity 0.15s;
+        }
+        .zoomable:hover { opacity: 0.85; }
     </style>
 </head>
 <body>
@@ -755,7 +805,7 @@
             <div class="two-col reveal">
                 <!-- Left: apps screenshot -->
                 <div style="display:flex; align-items:center; justify-content:center; background:var(--bg-secondary); border:1px solid var(--border); border-radius:8px; overflow:hidden; max-height:min(50vh,400px);">
-                    <img src="apps.png" alt="App 截图" style="width:100%; height:100%; object-fit:contain; display:block; max-height:min(50vh,400px);">
+                    <img src="apps.png" alt="App 截图" class="zoomable" onclick="document.getElementById('lightbox').classList.add('active');document.getElementById('lightbox-img').src=this.src" style="width:100%; height:100%; object-fit:contain; display:block; max-height:min(50vh,400px);">
                 </div>
 
                 <!-- Right: meta cards -->
@@ -773,7 +823,7 @@
                         <div class="tool-desc" data-ed data-ed>游戏擦边</div>
                     </div>
                     <div class="tool-card">
-                        <div class="tool-name">AI加持下的开发周期</div>
+                        <div class="tool-name" style="color: var(--text-primary);">AI加持下的开发周期</div>
                         <div class="tool-desc" data-ed data-ed>平均一周一个</div>
                     </div>
                 </div>
@@ -805,7 +855,7 @@
 
             <div class="code-block reveal">
                 <div class="code-line"><span class="ln">1</span><span class="c-comment"># Apple Developer Program</span></div>
-                <div class="code-line"><span class="ln">2</span><span class="prompt">$</span> <span class="c-green">register</span> --type <span class="c-string">&nbsp;individual</span></div>
+                <div class="code-line"><span class="ln">2</span><span class="prompt">$</span> <span class="c-green">register</span> &nbsp;--type <span class="c-string">&nbsp;individual</span></div>
                 <div class="code-line"><span class="ln">3</span></div>
                 <div class="code-line"><span class="ln">4</span><span class="c-variable">annual_fee</span> = <span class="c-number">99</span> <span class="c-comment">// 刀 / 年</span></div>
                 <div class="code-line"><span class="ln">5</span><span class="c-variable">activation</span> = <span class="c-string">"审核后生效，时间不固定"</span></div>
@@ -911,7 +961,7 @@
 
                 <!-- Right 6 -->
                 <div style="display:flex; align-items:center; justify-content:center; background:var(--bg-secondary); border:1px solid var(--border); border-radius:8px; overflow:hidden; max-height:min(55vh,420px);">
-                    <img src="share_screen.png" alt="规划截图" style="width:100%; height:100%; object-fit:contain; display:block; max-height:min(55vh,420px);">
+                    <img src="share_screen.png" alt="规划截图" class="zoomable" onclick="document.getElementById('lightbox').classList.add('active');document.getElementById('lightbox-img').src=this.src" style="width:100%; height:100%; object-fit:contain; display:block; max-height:min(55vh,420px);">
                 </div>
             </div>
         </div>
@@ -1021,7 +1071,7 @@
 
         <div class="slide-content stagger">
             <p class="sec-label reveal">Section 03 — 开发基础</p>
-            <h2 class="sec-title reveal">SwiftUI 核心概念</h2>
+            <h2 class="sec-title reveal">SwiftUI 核心概念 [Demo]</h2>
 
             <div class="two-col reveal" style="align-items: start;">
 
@@ -1626,10 +1676,13 @@
             setupNavDots() {
                 const nav = document.getElementById('navDots');
                 if (!nav) return;
-                this.slides.forEach((_, i) => {
+                this.slides.forEach((slide, i) => {
                     const dot = document.createElement('div');
                     dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
-                    dot.setAttribute('aria-label', `Slide ${i + 1}`);
+                    const titleEl = slide.querySelector('.sec-title, h2');
+                    const title = titleEl ? titleEl.textContent.trim() : `Slide ${i + 1}`;
+                    dot.setAttribute('aria-label', title);
+                    dot.setAttribute('data-title', title);
                     dot.setAttribute('role', 'button');
                     dot.setAttribute('tabindex', '0');
                     dot.addEventListener('click', () => this.goTo(i));
@@ -1791,5 +1844,10 @@
             }
         });
     </script>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="this.classList.remove('active')">
+        <img id="lightbox-img" src="" alt="放大图片">
+    </div>
 </body>
 </html>
