@@ -1318,22 +1318,30 @@
             <p class="sec-label reveal">Section 03 — 测试与配置</p>
             <h2 class="sec-title reveal">测试 &amp; 上架配置清单</h2>
 
-            <div class="two-col reveal">
+            <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:clamp(0.75rem,2.5vw,2.5rem); align-items:start;">
                 <div>
                     <p class="col-label"><span class="c-keyword">// 测试方式</span></p>
                     <ul class="t-list">
                         <li><span data-ed>模拟器测试 (Xcode Simulator)</span></li>
-                        <li><span data-ed>真机实测 — 必须！体验差异很大</span></li>
-                        <li><span data-ed>多机型 / 系统版本覆盖</span></li>
+                        <li><span data-ed>真机实测</span></li>
+                        <li><span data-ed>TestFlight</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="col-label"><span class="c-keyword">// 打包前准备</span></p>
+                    <ul class="t-list">
+                        <li><span data-ed>App 名字 &amp; 图标（所有尺寸）</span></li>
+                        <li><span data-ed>Bundle ID &amp; 签名证书配置</span></li>
+                        <li><span data-ed>Build → Archive → Distribute</span></li>
                     </ul>
                 </div>
                 <div>
                     <p class="col-label"><span class="c-keyword">// 上架前配置</span></p>
                     <ul class="t-list">
-                        <li><span data-ed>App 名字 &amp; 图标（所有尺寸）</span></li>
-                        <li><span data-ed>打包 → Archive → 上传</span></li>
-                        <li><span data-ed>隐私政策 URL（必填！）</span></li>
-                        <li><span data-ed>截图 &amp; 宣传文案</span></li>
+                        <li><span data-ed>名字 &amp; 副标题 &amp; 截屏</span></li>
+                        <li><span data-ed>描述 &amp; 推广文案 &amp; 关键词</span></li>
+                        <li><span data-ed>定价 &amp; 上架国家 / 地区</span></li>
+                        <li><span data-ed>年龄分级 &amp; 隐私政策 URL &amp; ICP备案号</span></li>
                     </ul>
                 </div>
             </div>
@@ -1364,21 +1372,26 @@
 
             <div class="two-col reveal">
                 <div>
-                    <p class="col-label"><span class="tag red" style="font-size: var(--small-size);">❌ 被打回的常见原因</span></p>
+                    <p class="col-label"><span class="tag red" style="font-size: var(--small-size);">❌ 遇到过的被打回原因</span></p>
                     <ul class="t-list" style="margin-top: var(--element-gap);">
                         <li><span data-ed>功能描述与实际不符</span></li>
                         <li><span data-ed>缺少隐私政策页面</span></li>
-                        <li><span data-ed>未提供测试账号</span></li>
-                        <li><span data-ed>截图尺寸 / 内容不合规</span></li>
+                        <li><span data-ed>App功能有明显bug</span></li>
+                        <li><span data-ed>卡牌游戏里不能有宣扬喝酒的元素</span></li>
+                        <li><span data-ed>找不到内购入口</span></li>
+                        <li><span data-ed>App名字里不能包含价格信息</span></li>
+                        <li><span data-ed>Icon中含苹果图案</span></li>
+                        <li><span data-ed>访问第三方数据需授权</span></li>
+                        <li><span data-ed>需要ICP备案</span></li>
                     </ul>
                 </div>
                 <div>
                     <p class="col-label"><span class="tag" style="font-size: var(--small-size);">✓ 处理方式</span></p>
                     <ul class="t-list" style="margin-top: var(--element-gap);">
                         <li><span data-ed>仔细阅读拒绝邮件，逐条对应</span></li>
-                        <li><span data-ed>不懂就问 AI，帮你解读规则</span></li>
                         <li><span data-ed>修改后重新提交，可申诉</span></li>
-                        <li><span data-ed>耐心等待，通常 1-3 天</span></li>
+                        <li><span data-ed>耐心等待，通常 1-2 天</span></li>
+                        <li><span data-ed>多次拉扯未果，小心账号</span></li>
                     </ul>
                 </div>
             </div>
@@ -1405,22 +1418,46 @@
 
         <div class="slide-content stagger">
             <p class="sec-label reveal">Section 04 — 运营与变现</p>
-            <h2 class="sec-title reveal">开发完了，然后呢？</h2>
+            <h2 class="sec-title reveal">上架成功，然后呢？</h2>
 
-            <div class="code-block reveal">
-                <div class="code-line"><span class="ln">1</span><span class="c-comment">// 残酷的现实</span></div>
-                <div class="code-line"><span class="ln">2</span><span class="c-variable">dev_difficulty</span>&nbsp;&nbsp;&nbsp;&nbsp;= <span class="c-number">7</span>; <span class="c-comment">// /10</span></div>
-                <div class="code-line"><span class="ln">3</span><span class="c-variable">market_difficulty</span> = <span class="c-number">10</span>; <span class="c-comment">// /10  😅</span></div>
-                <div class="code-line"><span class="ln">4</span></div>
-                <div class="code-line"><span class="ln">5</span><span class="c-comment">// 遇到的坑</span></div>
-                <div class="code-line"><span class="ln">6</span><span class="c-keyword">throw</span> <span class="c-function">Error</span>(<span class="c-string">"市场竞争激烈，用户根本找不到你"</span>);</div>
-                <div class="code-line"><span class="ln">7</span><span class="c-keyword">throw</span> <span class="c-function">Error</span>(<span class="c-string">"小红书封禁推广内容，流量受限"</span>);</div>
-                <div class="code-line"><span class="ln">8</span><span class="c-keyword">throw</span> <span class="c-function">Error</span>(<span class="c-string">"自然增长极其缓慢"</span>);</div>
-            </div>
+            <div class="two-col reveal" style="align-items: start;">
+                <!-- Left: 为什么要运营变现 -->
+                <div>
+                    <p class="col-label"><span class="c-keyword">// 为什么要运营变现</span></p>
+                    <ul class="t-list">
+                        <li>
+                            <span class="c-green">为了让用户能用上</span>
+                            <span style="color:var(--text-secondary)"> — 再好的产品没人知道等于零，运营是连接用户的桥梁</span>
+                        </li>
+                        <li>
+                            <span class="c-green">为了让App存活下来</span>
+                            <span style="color:var(--text-secondary)"> — 年费、服务器等都需要烧钱，没有变现就没有持续迭代</span>
+                        </li>
+                        <li>
+                            <span style="color:var(--accent-orange);">为了财务自由! (做梦吧)</span>
+                            <span style="color:var(--text-secondary)"> — 这才是终极目标，用爱发电不长久</span>
+                        </li>
+                    </ul>
+                </div>
 
-            <div class="callout danger reveal" style="margin-top: var(--element-gap);">
-                <span style="color: var(--accent-red); font-size: var(--small-size);">✗&nbsp;</span>
-                <span style="font-size: var(--small-size);" data-ed>上架 ≠ 有用户。做好产品只是万里长征的第一步。</span>
+                <!-- Right: 残酷现实 -->
+                <div>
+                    <div class="code-block">
+                        <div class="code-line"><span class="ln">1</span><span class="c-comment">// 残酷的现实</span></div>
+                        <div class="code-line"><span class="ln">2</span><span class="c-variable">dev_difficulty</span>&nbsp;&nbsp;&nbsp;&nbsp;= <span class="c-number">3</span>; <span class="c-comment">// /10</span></div>
+                        <div class="code-line"><span class="ln">3</span><span class="c-variable">market_difficulty</span> = <span class="c-number">10</span>; <span class="c-comment">// /10  😅</span></div>
+                        <div class="code-line"><span class="ln">4</span></div>
+                        <div class="code-line"><span class="ln">5</span><span class="c-comment">// 遇到的坑</span></div>
+                        <div class="code-line"><span class="ln">6</span><span class="c-keyword">throw</span> <span class="c-function">&nbsp;Error</span>(<span class="c-string">"市场竞争激烈，用户根本找不到你"</span>);</div>
+                        <div class="code-line"><span class="ln">7</span><span class="c-keyword">throw</span> <span class="c-function">&nbsp;Error</span>(<span class="c-string">"自然增长极其缓慢"</span>);</div>
+                        <div class="code-line"><span class="ln">8</span><span class="c-keyword">throw</span> <span class="c-function">&nbsp;Error</span>(<span class="c-string">"小红书封禁推广内容，流量受限"</span>);</div>
+                        <div class="code-line"><span class="ln">9</span><span class="c-keyword">throw</span> <span class="c-function">&nbsp;Error</span>(<span class="c-string">"穷的叮当响，没钱投广告"</span>);</div>
+                    </div>
+                    <div class="callout danger" style="margin-top: var(--element-gap);">
+                        <span style="color: var(--accent-red); font-size: var(--small-size);">✗&nbsp;</span>
+                        <span style="font-size: var(--small-size);" data-ed>上架 ≠ 有用户。做好产品只是万里长征的第一步。</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1453,19 +1490,20 @@
 
             <div class="two-col reveal">
                 <div>
-                    <p class="col-label"><span class="c-keyword">// 正在尝试的方向</span></p>
+                    <p class="col-label"><span class="c-keyword">// 可以尝试的方向</span></p>
                     <ul class="t-list">
-                        <li><span data-ed>软文 &amp; 使用心得分享</span></li>
-                        <li><span data-ed>增加付费功能</span></li>
                         <li><span data-ed>ASO 优化（关键词排名）</span></li>
+                        <li><span data-ed>写推广软文 &amp; App使用心得分享</span></li>
+                        <li><span data-ed>有财力就上广告</span></li>
+                        <li><span data-ed>增加付费功能</span></li>
                     </ul>
                 </div>
                 <div>
-                    <p class="col-label"><span class="c-comment">// 最大的收获</span></p>
+                    <p class="col-label"><span class="c-comment">// 一些小感想</span></p>
                     <ul class="t-list">
                         <li><span data-ed>AI 真的能让普通人做出 App</span></li>
-                        <li><span data-ed>技术门槛降低了，别的都没有</span></li>
-                        <li><span data-ed>完整走一遍，值得！</span></li>
+                        <li><span data-ed>AI 在每个环节都能发挥作用</span></li>
+                        <li><span data-ed>期待小龙虾🦞让整个过程全自动化</span></li>
                     </ul>
                 </div>
             </div>
