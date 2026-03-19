@@ -772,6 +772,10 @@
                         <div class="tool-name" style="color: var(--accent-orange);">娱乐类</div>
                         <div class="tool-desc" data-ed data-ed>游戏擦边</div>
                     </div>
+                    <div class="tool-card">
+                        <div class="tool-name">AI加持下的开发周期</div>
+                        <div class="tool-desc" data-ed data-ed>平均一周一个</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -843,7 +847,7 @@
             <div class="grid-2 reveal stagger">
                 <div class="tool-card">
                     <div class="tool-name">Trae</div>
-                    <div class="tool-desc">AI 辅助编程 IDE<br>
+                    <div class="tool-desc">AI 辅助编程 IDE (国产免费)<br>
                         <span class="tag" style="margin-top: 0.4em; display: inline-flex;">主力编码工具</span>
                     </div>
                 </div>
@@ -891,15 +895,24 @@
             <p class="sec-label reveal">Section 03 — 开发流程</p>
             <h2 class="sec-title reveal">先规划，再动手</h2>
 
-            <ul class="t-list reveal">
-                <li><span data-ed>整体规划优先 — 提前设计功能列表和数据结构</span></li>
-                <li><span data-ed>不要边做边想 — 后期大改代价极高</span></li>
-                <li><span data-ed>功能列表 → 数据模型 → UI 草图，按顺序来</span></li>
-                <li><span data-ed>数据结构确定后再开始写代码</span></li>
-            </ul>
+            <div class="reveal" style="display:grid; grid-template-columns:4fr 6fr; gap:clamp(0.75rem,2.5vw,2.5rem); align-items:start; margin-top:var(--content-gap);">
+                <!-- Left 4 -->
+                <div>
+                    <ul class="t-list">
+                        <li><span data-ed>整体规划优先 — 提前设计功能列表和数据结构</span></li>
+                        <li><span data-ed>不要边做边想 — 后期大改代价极高</span></li>
+                        <li><span data-ed>功能列表 → 数据模型 → UI 草图，按顺序来</span></li>
+                        <li><span data-ed>数据结构确定后再开始写代码</span></li>
+                    </ul>
+                    <div class="callout" style="margin-top:var(--content-gap);">
+                        <span class="c-comment">// 血泪经验：少规划 1 小时 = 多返工 10 小时</span>
+                    </div>
+                </div>
 
-            <div class="callout reveal" style="margin-top: var(--content-gap);">
-                <span class="c-comment">// 血泪经验：少规划 1 小时 = 多返工 10 小时</span>
+                <!-- Right 6 -->
+                <div style="display:flex; align-items:center; justify-content:center; background:var(--bg-secondary); border:1px solid var(--border); border-radius:8px; overflow:hidden; max-height:min(55vh,420px);">
+                    <img src="share_screen.png" alt="规划截图" style="width:100%; height:100%; object-fit:contain; display:block; max-height:min(55vh,420px);">
+                </div>
             </div>
         </div>
 
@@ -974,7 +987,7 @@
             <ul class="t-list reveal" style="margin-bottom: var(--content-gap);">
                 <li><span data-ed>AI 写初稿 — Trae 快速生成样板代码</span></li>
                 <li><span data-ed>UI 调整是大头 — 20%功能 vs 80%UI</span></li>
-                <li><span data-ed>亲自review — 学习的同时，保证逻辑正确性</span></li>
+                <li><span data-ed>亲自review — 学习语法的同时，保证逻辑正确性</span></li>
             </ul>
 
             <div class="code-block reveal">
@@ -1053,7 +1066,7 @@
                     <ul class="t-list" style="margin-top: var(--element-gap);">
                         <li><span class="c-keyword">@State</span><span style="color:var(--text-secondary)"> — 视图自己的状态，改变触发重绘</span></li>
                         <li><span class="c-keyword">@Binding</span><span style="color:var(--text-secondary)"> — 传入父视图的状态引用，双向同步</span></li>
-                        <li><span style="color:var(--accent-orange);">$</span><span style="color:var(--text-secondary)"> — 加 $ 前缀传递 Binding，去掉读取值</span></li>
+                        <li><span class="c-keyword">@ObservedObject</span><span style="color:var(--text-secondary)"> — 监听外部类实例，数据变化自动刷新视图</span></li>
                     </ul>
                 </div>
 
@@ -1112,7 +1125,7 @@
             <div style="flex:3; display:flex; align-items:center; justify-content:center; min-width:0;">
                 <div style="
                     position: relative;
-                    width: clamp(100px, 14vw, 180px);
+                    width: clamp(130px, 18vw, 240px);
                     aspect-ratio: 9/19.5;
                     background: #1a1a1a;
                     border-radius: clamp(18px, 2.5vw, 32px);
@@ -1217,25 +1230,23 @@
 
                 <div class="code-block reveal" style="margin-bottom: var(--element-gap);">
                     <div class="code-line"><span class="ln">1</span><span class="c-comment">// 海龟汤来了 — LLM 扮演主持人</span></div>
-                    <div class="code-line"><span class="ln">2</span><span class="c-keyword">func</span> <span class="c-green">askHost</span>(question: <span class="c-property">String</span>) <span class="c-keyword">async throws</span> {</div>
-                    <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-keyword">let</span> <span class="c-variable">prompt</span> = <span class="c-string">"你是海龟汤主持人，根据故事判断玩家提问..."</span></div>
-                    <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-keyword">let</span> <span class="c-variable">stream</span> = <span class="c-keyword">try await</span> <span class="c-green">openAI</span>.<span class="c-property">chatStream</span>(</div>
+                    <div class="code-line"><span class="ln">2</span><span class="c-keyword">func</span> <span class="c-green">&nbsp;askJudgeBot</span>(question: <span class="c-property">String</span>) <span class="c-keyword">&nbsp;async throws</span> {</div>
+                    <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-keyword">let</span> <span class="c-variable">&nbsp;prompt</span> = <span class="c-string">"你是海龟汤主持人，根据故事判断玩家提问..."</span></div>
+                    <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-keyword">let</span> <span class="c-variable">&nbsp;response</span> = <span class="c-keyword">try await</span> <span class="c-green">&nbsp;llmBot</span>.<span class="c-property">chat</span>(</div>
                     <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;messages: [.<span class="c-property">system</span>(<span class="c-variable">prompt</span>), .<span class="c-property">user</span>(<span class="c-variable">question</span>)]</div>
                     <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;)</div>
-                    <div class="code-line"><span class="ln">7</span>&nbsp;&nbsp;<span class="c-keyword">for try await</span> <span class="c-variable">chunk</span> <span class="c-keyword">in</span> <span class="c-variable">stream</span> { <span class="c-comment">/* 流式更新 UI */</span> }</div>
+                    <div class="code-line"><span class="ln">7</span>&nbsp;&nbsp;<span class="c-keyword">parseResponse(</span> <span class="c-variable">response</span> <span class="c-keyword">)</span> </div>
                     <div class="code-line"><span class="ln">8</span>}</div>
                 </div>
 
                 <div class="two-col reveal" style="align-items: start; gap: var(--content-gap);">
                     <ul class="t-list" style="margin-top: 0;">
-                        <li><span class="c-green">Streaming</span><span style="color:var(--text-secondary)"> — 流式输出，字符逐字出现，体验更自然</span></li>
                         <li><span class="c-green">Prompt 设计</span><span style="color:var(--text-secondary)"> — 给 LLM 定角色是效果好坏的关键</span></li>
                         <li><span class="c-green">上下文管理</span><span style="color:var(--text-secondary)"> — 携带对话历史，保持角色一致性</span></li>
                     </ul>
                     <ul class="t-list" style="margin-top: 0;">
-                        <li><span class="c-property">OpenAI / Claude</span><span style="color:var(--text-secondary)"> — 国际模型，效果强</span></li>
-                        <li><span class="c-property">DeepSeek / 通义</span><span style="color:var(--text-secondary)"> — 国内合规，成本低</span></li>
-                        <li><span style="color:var(--accent-orange);">⚠ Token 费用</span><span style="color:var(--text-secondary)"> — 注意用量，必要时加缓存</span></li>
+                        <li><span class="c-property">Claude vs 通义千问</span><span style="color:var(--text-secondary)"> — 效果 vs 成本</span></li>
+                        <li><span style="color:var(--accent-orange);">⚠ Token 费用</span><span style="color:var(--text-secondary)"> — 哪里有羊毛哪里薅</span></li>
                     </ul>
                 </div>
             </div>
@@ -1244,7 +1255,7 @@
             <div style="flex:3; display:flex; align-items:center; justify-content:center; min-width:0;">
                 <div style="
                     position: relative;
-                    width: clamp(100px, 14vw, 180px);
+                    width: clamp(130px, 18vw, 240px);
                     aspect-ratio: 9/19.5;
                     background: #1a1a1a;
                     border-radius: clamp(18px, 2.5vw, 32px);
@@ -1266,10 +1277,9 @@
                         border-radius: 20px;
                         z-index: 3;
                     "></div>
-                    <!-- Screenshot — replace src with your image -->
-                    <img
-                        src=""
-                        alt="海龟汤来了 Screenshot"
+                    <!-- Video -->
+                    <video
+                        src="haigui.mov"
                         style="
                             width: 100%;
                             height: 100%;
@@ -1277,27 +1287,9 @@
                             object-position: top;
                             display: block;
                         "
-                        onerror="this.style.display='none'"
-                    >
-                    <!-- Placeholder -->
-                    <div style="
-                        position: absolute;
-                        inset: 0;
-                        display: flex;
-                        flex-direction: column;
-                        align-items: center;
-                        justify-content: center;
-                        gap: 0.5em;
-                        color: var(--text-dim);
-                        font-size: clamp(0.45rem, 0.7vw, 0.6rem);
-                        font-family: var(--font-mono);
-                        padding: 1em;
-                        text-align: center;
-                        pointer-events: none;
-                    ">
-                        <span style="font-size:1.8em;">🐢</span>
-                        <span>海龟汤来了<br>截图</span>
-                    </div>
+                        controls
+                        playsinline
+                    ></video>
                 </div>
             </div>
 
